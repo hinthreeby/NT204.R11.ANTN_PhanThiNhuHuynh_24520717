@@ -1,5 +1,5 @@
 TC13 - Protocol and Time Statistics
-Run time: 2026-11-27T13:35:11.590128+07:00
+Run time: 2026-11-29T16:19:26.915051+07:00
 Python: 3.10.5; SQLite: 3.37.2; real temporary databases
 01. PASS TCP/UDP distribution and metric conservation (6 assertions)
 02. PASS ICMP explicitly rejected: unsupported by current storage contract (5 assertions)
@@ -20,6 +20,6 @@ Python: 3.10.5; SQLite: 3.37.2; real temporary databases
 Scenarios: 16; passed: 16; failed: 0
 Assertions: 84 (attempted)
 Error details: none
-Elapsed seconds: 2.026
+Elapsed seconds: 2.025
 TC13 PASS
 Exit code: 0
