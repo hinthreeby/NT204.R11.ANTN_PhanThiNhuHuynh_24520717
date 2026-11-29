@@ -77,7 +77,7 @@ def read_pcap(
                         json.dumps(
                             event,
                             indent=2,
-                            ensure_ascii=False,
+                            ensure_ascii=True,
                         )
                     )
 

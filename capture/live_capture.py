@@ -56,7 +56,7 @@ def capture_live(
                     json.dumps(
                         event,
                         indent=2,
-                        ensure_ascii=False,
+                        ensure_ascii=True,
                     )
                 )
             except Exception as exc:

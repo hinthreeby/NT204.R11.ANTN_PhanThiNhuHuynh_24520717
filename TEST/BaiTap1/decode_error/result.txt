@@ -1,2 +1,96 @@
-[PCAP MODE] Reading packets from: TEST\decode_error\input.pcap
-[ERROR] Failed to process PCAP file: UnicodeEncodeError: 'charmap' codec can't encode characters in position 888-890: character maps to <undefined>
+[PCAP MODE] Reading packets from: TEST/BaiTap1/decode_error/input.pcap
+{
+  "packet_id": 1,
+  "timestamp": 1790011440.205129,
+  "network": {
+    "protocol": "IPv4",
+    "version": 4,
+    "header_length": 5,
+    "tos": 0,
+    "total_length": 94,
+    "id": 1,
+    "flags": "",
+    "fragment_offset": 0,
+    "ttl": 64,
+    "next_protocol": 6,
+    "checksum": 63274,
+    "src_ip": "192.168.1.10",
+    "dst_ip": "192.168.1.20"
+  },
+  "transport": {
+    "protocol": "TCP",
+    "src_port": 50000,
+    "dst_port": 80,
+    "sequence": 0,
+    "acknowledgment": 0,
+    "data_offset": 5,
+    "flags": [
+      "PSH",
+      "ACK"
+    ],
+    "window": 8192,
+    "checksum": 61086,
+    "urgent_pointer": 0,
+    "payload_length": 54,
+    "payload_hex": "474554202f7465737420485454502f312e310d0a486f73743a206578616d706c652e636f6d0d0a582d546573743a20fffefa0d0a0d0a"
+  },
+  "application": {
+    "protocol": "HTTP",
+    "type": "request",
+    "method": "GET",
+    "uri": "/test",
+    "version": "HTTP/1.1",
+    "headers": {
+      "host": "example.com",
+      "x-test": "\ufffd\ufffd\ufffd"
+    },
+    "body": "",
+    "raw_header_hex": "474554202f7465737420485454502f312e310d0a486f73743a206578616d706c652e636f6d0d0a582d546573743a20fffefa",
+    "raw_uri": "/test",
+    "decoded_uri": "/test",
+    "raw_body": "",
+    "decode_status": "partial",
+    "decode_reason": "HTTP header: Invalid UTF-8 byte sequence: 'utf-8' codec can't decode byte 0xff in position 47: invalid start byte",
+    "normalized_uri": "/test"
+  },
+  "errors": [],
+  "decoder": {
+    "status": "partial",
+    "reason": "HTTP header: Invalid UTF-8 byte sequence: 'utf-8' codec can't decode byte 0xff in position 47: invalid start byte"
+  },
+  "preprocess_status": "partial",
+  "processing_action": "continue",
+  "reason": "Decoder reported partial result",
+  "expired_flows": [],
+  "flow": {
+    "tracked": true,
+    "flow_id": "flow-7c7ecda2b5e7b2a2",
+    "direction": "forward",
+    "protocol": "TCP",
+    "application_protocol": "HTTP",
+    "endpoint_a": {
+      "ip": "192.168.1.10",
+      "port": 50000
+    },
+    "endpoint_b": {
+      "ip": "192.168.1.20",
+      "port": 80
+    },
+    "start_time": 1790011440.205129,
+    "last_seen": 1790011440.205129,
+    "duration": 0.0,
+    "packet_count": 1,
+    "byte_count": 94,
+    "forward_packet_count": 1,
+    "forward_byte_count": 94,
+    "backward_packet_count": 0,
+    "backward_byte_count": 0,
+    "SYN_count": 0,
+    "ACK_count": 1,
+    "FIN_count": 0,
+    "RST_count": 0,
+    "state": "NEW"
+  }
+}
+[PCAP MODE] Processed 1 packets.
+[OUTPUT] JSONL file: TEST/BaiTap1/decode_error/events.jsonl
