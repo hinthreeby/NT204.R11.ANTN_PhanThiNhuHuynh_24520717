@@ -4,12 +4,17 @@ Run: python -B TEST/BT4/TC07/validate.py
 Every run overwrites the sibling result.txt with actual console output.
 """
 
+from contextlib import closing
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 import json
+import os
 from pathlib import Path
 import platform
+import sqlite3
+import subprocess
 import sys
+from tempfile import TemporaryDirectory
 from time import perf_counter
 import traceback
 from uuid import UUID
@@ -325,6 +330,81 @@ def stress(checks):
     checks.equal(instance.flush(), (), "Stress flush emitted duplicates")
 
 
+def cli_capacity(checks, distinct_keys=False):
+    """Exercise the real CLI, BT3, SQLite and report beyond the old limits."""
+    fixture = ROOT / "TEST/BT3/T14_detection_event"
+    template = json.loads((fixture / "input.jsonl").read_text(encoding="utf-8"))
+    size = 1025 if distinct_keys else 1001
+    with TemporaryDirectory(prefix="ids-tc07-capacity-") as temporary:
+        folder = Path(temporary).resolve()
+        checks.check(not folder.is_relative_to(ROOT), "Capacity artifacts must be outside repository")
+        input_path = folder / "input.jsonl"
+        with input_path.open("w", encoding="utf-8") as source:
+            for index in range(size):
+                row = deepcopy(template)
+                row.pop("flow", None)
+                row["packet_id"] = index + 1
+                row["timestamp"] = 1000.0 if distinct_keys else 1000.0 + index / 1000
+                if distinct_keys:
+                    row["network"]["src_ip"] = f"192.0.{index // 254}.{index % 254 + 1}"
+                source.write(json.dumps(row) + "\n")
+            # The inclusive boundary and an in-window reordered event must
+            # update the original group, even after exceeding either limit.
+            for stamp in (1060.0, 1010.0):
+                row = deepcopy(template)
+                row.pop("flow", None)
+                row["timestamp"] = stamp
+                if distinct_keys:
+                    row["network"]["src_ip"] = "192.0.0.1"
+                source.write(json.dumps(row) + "\n")
+        command = [
+            sys.executable, "-B", str(ROOT / "main.py"), "--events", str(input_path),
+            "--output", str(folder / "events.jsonl"), "--enable-core-engine",
+            "--rules", str(fixture / "sample.rules"),
+            "--detection-output", str(folder / "detections.jsonl"),
+            "--enable-alerts", "--alert-db", str(folder / "alerts.db"),
+            "--aggregate-alerts", "--aggregation-window", "60",
+            "--report-text", str(folder / "report.txt"),
+            "--report-json", str(folder / "report.json"),
+            "--report-from", "1000", "--report-to", "1061",
+        ]
+        for sid in (101402, 101403, 101404, 101405, 101406):
+            command.extend(("--disable-rule", str(sid)))
+        completed = subprocess.run(
+            command, cwd=ROOT,
+            env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONIOENCODING="utf-8"),
+            capture_output=True, text=True, encoding="utf-8", timeout=180,
+        )
+        checks.equal(completed.returncode, 0, completed.stdout + completed.stderr)
+        checks.check("Traceback" not in completed.stderr, "CLI must not hide a capacity failure")
+        expected_groups = size if distinct_keys else 1
+        merged_count = 3 if distinct_keys else size + 2
+        checks.check(f"created={expected_groups}, aggregated={2 if distinct_keys else size + 1}"
+                     in completed.stdout, "CLI lifecycle status totals")
+        with closing(sqlite3.connect((folder / "alerts.db").as_uri() + "?mode=ro", uri=True)) as connection:
+            rows = connection.execute(
+                "SELECT alert_id,src_ip,count,first_seen,last_seen FROM alerts").fetchall()
+        checks.equal(len(rows), expected_groups, "No capacity split or lost group")
+        checks.equal(len({row[0] for row in rows}), expected_groups, "Unique stored group IDs")
+        checks.equal(sum(row[2] for row in rows), size + 2, "All accepted detections persisted")
+        key = "192.0.0.1" if distinct_keys else template["network"]["src_ip"]
+        merged = next(row for row in rows if row[1] == key)
+        checks.equal(merged[2:], (merged_count, 1000.0, 1060.0), "Count and fixed window times")
+        checks.check(all(row[2:] == (1, 1000.0, 1000.0) for row in rows if row[1] != key),
+                     "Other keys must remain independent")
+        detections = [json.loads(line) for line in
+                      (folder / "detections.jsonl").read_text(encoding="utf-8").splitlines()]
+        checks.equal(len(detections), size + 2, "Real BT3 detections conserved")
+        checks.check(all(row["sid"] == 101401 for row in detections), "Expected actual rule matches")
+        report = json.loads((folder / "report.json").read_text(encoding="utf-8"))
+        checks.equal((report["statistics"]["total_alerts"], report["statistics"]["total_count"]),
+                     (expected_groups, size + 2), "Repository-backed report totals")
+        text_report = (folder / "report.txt").read_text(encoding="utf-8")
+        checks.check(f"Total alerts: {expected_groups}\nTotal count: {size + 2}\n" in text_report,
+                     "Text and JSON agree beyond capacity")
+    checks.check(not folder.exists(), "Capacity artifacts cleaned up")
+
+
 def main():
     started = perf_counter()
     with Path(__file__).with_name("result.txt").open("w", encoding="utf-8", newline="\n") as evidence:
@@ -355,6 +435,10 @@ def main():
             ("Per-event flow/revision/metadata preservation", lambda: metadata_preservation(checks)),
             ("Custom 2-second window including boundary", lambda: chain(checks, [event(0), event(1), event(2)], window=2)),
             ("Stress: 2000 valid events, 4 keys, 500 members/group", lambda: stress(checks)),
+            ("CLI: more than 1000 events keep one group and exact report counts",
+             lambda: cli_capacity(checks)),
+            ("CLI: more than 1024 active keys remain independent and merge correctly",
+             lambda: cli_capacity(checks, distinct_keys=True)),
         ]
         for number, (name, scenario) in enumerate(scenarios, 1):
             checks.run(number, name, scenario)
