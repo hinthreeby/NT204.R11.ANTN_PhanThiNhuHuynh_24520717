@@ -20,7 +20,11 @@ class AlertManager:
         self.filter_config = filter_config if filter_config is not None else AlertFilterConfig()
         if not isinstance(self.filter_config, AlertFilterConfig):
             raise TypeError("Expected AlertFilterConfig")
-        self._aggregator = AlertAggregator(aggregation_config)
+        # BT4 windows must not split or stop at the standalone engine's caps.
+        # Retain all active groups/members until event-time expiry or flush.
+        self._aggregator = AlertAggregator(
+            aggregation_config, max_groups=None, max_events_per_group=None,
+        )
 
     @property
     def aggregation_config(self) -> AggregationConfig:
@@ -31,8 +35,8 @@ class AlertManager:
         """Validate, map severity and filter before optional aggregation.
 
         Blocked input never reaches the engine or advances its watermark.
-        AggregationCapacityError propagates without changing engine state;
-        callers can consume flush() output and retry the detection.
+        No fixed group/member capacity is imposed on this stream. Memory grows
+        with active windows and their members; expiry/flush releases that state.
         """
 
         try:
