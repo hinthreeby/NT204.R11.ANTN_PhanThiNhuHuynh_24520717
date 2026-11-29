@@ -1,5 +1,5 @@
 TC12 - Top SID, Classtype and IP Statistics
-Run time: 2026-11-27T00:35:48.445420+07:00
+Run time: 2026-11-29T16:19:23.973391+07:00
 Python: 3.10.5; SQLite: real temporary databases
 01. PASS Exact top_sids (5 assertions)
 02. PASS Exact top_classtypes (4 assertions)
@@ -22,6 +22,6 @@ Python: 3.10.5; SQLite: real temporary databases
 Scenarios: 18; passed: 18; failed: 0
 Assertions: 110 (attempted)
 Error details: none
-Elapsed seconds: 3.142
+Elapsed seconds: 2.779
 TC12 PASS
 Exit code: 0
