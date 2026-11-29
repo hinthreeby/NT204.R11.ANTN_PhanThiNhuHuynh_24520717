@@ -11,7 +11,7 @@ Kiểm tra detector nhận diện DNS dựa trên cấu trúc payload ngay cả 
 ## Cách chạy
 
 ```powershell
-python main.py --pcap TEST\dns_nonstandard_port\input.pcap --output TEST\dns_nonstandard_port\events.jsonl
+python main.py --pcap TEST/BaiTap1/dns_nonstandard_port/input.pcap --output TEST/BaiTap1/dns_nonstandard_port/events.jsonl
 ```
 
 ## Kết quả mong đợi

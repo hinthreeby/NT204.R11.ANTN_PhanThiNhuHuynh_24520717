@@ -11,7 +11,7 @@ Kiểm tra parser trích xuất DNS response và ít nhất một answer record.
 ## Cách chạy
 
 ```powershell
-python main.py --pcap TEST\dns_response\input.pcap --output TEST\dns_response\events.jsonl
+python main.py --pcap TEST/BaiTap1/dns_response/input.pcap --output TEST/BaiTap1/dns_response/events.jsonl
 ```
 
 ## Kết quả mong đợi

@@ -11,7 +11,7 @@ Kiểm tra parser phân tích HTTP response status, headers và body.
 ## Cách chạy
 
 ```powershell
-python main.py --pcap TEST\http_response\input.pcap --output TEST\http_response\events.jsonl
+python main.py --pcap TEST/BaiTap1/http_response/input.pcap --output TEST/BaiTap1/http_response/events.jsonl
 ```
 
 ## Kết quả mong đợi

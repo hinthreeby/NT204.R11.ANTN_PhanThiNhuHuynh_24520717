@@ -11,7 +11,7 @@ Kiểm tra detector nhận diện SMTP dựa trên payload khi traffic đi qua p
 ## Cách chạy
 
 ```powershell
-python main.py --pcap TEST\smtp_nonstandard_port\input.pcap --output TEST\smtp_nonstandard_port\events.jsonl
+python main.py --pcap TEST/BaiTap1/smtp_nonstandard_port/input.pcap --output TEST/BaiTap1/smtp_nonstandard_port/events.jsonl
 ```
 
 ## Kết quả mong đợi

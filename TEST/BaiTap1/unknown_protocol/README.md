@@ -11,7 +11,7 @@ Kiểm tra pipeline không crash khi gặp IPv4 packet không có TCP/UDP layer 
 ## Cách chạy
 
 ```powershell
-python main.py --pcap TEST\unknown_protocol\input.pcap --output TEST\unknown_protocol\events.jsonl
+python main.py --pcap TEST/BaiTap1/unknown_protocol/input.pcap --output TEST/BaiTap1/unknown_protocol/events.jsonl
 ```
 
 ## Kết quả mong đợi

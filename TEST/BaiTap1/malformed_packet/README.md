@@ -11,7 +11,7 @@ Kiểm tra parser không crash khi nhận UDP payload malformed/không đủ d�
 ## Cách chạy
 
 ```powershell
-python main.py --pcap TEST\malformed_packet\input.pcap --output TEST\malformed_packet\events.jsonl
+python main.py --pcap TEST/BaiTap1/malformed_packet/input.pcap --output TEST/BaiTap1/malformed_packet/events.jsonl
 ```
 
 ## Kết quả mong đợi

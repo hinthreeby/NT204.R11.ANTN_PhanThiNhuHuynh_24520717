@@ -11,7 +11,7 @@ Kiểm tra TCP parser nhận đúng ba packet của quá trình SYN → SYN/ACK 
 ## Cách chạy
 
 ```powershell
-python main.py --pcap TEST\tcp_handshake\input.pcap --output TEST\tcp_handshake\events.jsonl
+python main.py --pcap TEST/BaiTap1/tcp_handshake/input.pcap --output TEST/BaiTap1/tcp_handshake/events.jsonl
 ```
 
 ## Kết quả mong đợi

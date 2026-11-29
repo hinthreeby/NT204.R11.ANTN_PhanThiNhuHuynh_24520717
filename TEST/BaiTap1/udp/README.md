@@ -11,7 +11,7 @@ Kiểm tra UDP parser trích xuất đúng thông tin transport và payload leng
 ## Cách chạy
 
 ```powershell
-python main.py --pcap TEST\udp\input.pcap --output TEST\udp\events.jsonl
+python main.py --pcap TEST/BaiTap1/udp/input.pcap --output TEST/BaiTap1/udp/events.jsonl
 ```
 
 ## Kết quả mong đợi

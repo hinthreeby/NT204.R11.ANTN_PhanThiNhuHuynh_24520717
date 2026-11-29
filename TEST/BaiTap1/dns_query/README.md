@@ -11,7 +11,7 @@ Kiểm tra parser trích xuất đúng thông tin DNS query.
 ## Cách chạy
 
 ```powershell
-python main.py --pcap TEST\dns_query\input.pcap --output TEST\dns_query\events.jsonl
+python main.py --pcap TEST/BaiTap1/dns_query/input.pcap --output TEST/BaiTap1/dns_query/events.jsonl
 ```
 
 ## Kết quả mong đợi

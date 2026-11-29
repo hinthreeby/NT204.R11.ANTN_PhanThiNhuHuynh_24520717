@@ -11,7 +11,7 @@ Kiểm tra SMTP/MIME Decoder xử lý Base64 malformed mà không crash.
 ## Cách chạy
 
 ```powershell
-python main.py --input TEST\smtp_invalid_base64\input.jsonl --output TEST\smtp_invalid_base64\events.jsonl
+python main.py --input TEST/BaiTap1/smtp_invalid_base64/input.jsonl --output TEST/BaiTap1/smtp_invalid_base64/events.jsonl
 ```
 
 ## Kết quả mong đợi

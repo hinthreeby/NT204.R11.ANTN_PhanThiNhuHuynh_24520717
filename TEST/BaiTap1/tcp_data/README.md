@@ -11,7 +11,7 @@ Kiểm tra TCP parser xử lý packet có payload và thống kê đúng độ d
 ## Cách chạy
 
 ```powershell
-python main.py --pcap TEST\tcp_data\input.pcap --output TEST\tcp_data\events.jsonl
+python main.py --pcap TEST/BaiTap1/tcp_data/input.pcap --output TEST/BaiTap1/tcp_data/events.jsonl
 ```
 
 ## Kết quả mong đợi

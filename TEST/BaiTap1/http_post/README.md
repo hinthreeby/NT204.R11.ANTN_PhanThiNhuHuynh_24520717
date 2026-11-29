@@ -11,7 +11,7 @@ Kiểm tra parser phân tích HTTP POST request và body.
 ## Cách chạy
 
 ```powershell
-python main.py --pcap TEST\http_post\input.pcap --output TEST\http_post\events.jsonl
+python main.py --pcap TEST/BaiTap1/http_post/input.pcap --output TEST/BaiTap1/http_post/events.jsonl
 ```
 
 ## Kết quả mong đợi

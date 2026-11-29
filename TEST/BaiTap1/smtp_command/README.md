@@ -11,7 +11,7 @@ Kiểm tra parser nhận diện và trích xuất các SMTP command bắt buộc
 ## Cách chạy
 
 ```powershell
-python main.py --pcap TEST\smtp_command\input.pcap --output TEST\smtp_command\events.jsonl
+python main.py --pcap TEST/BaiTap1/smtp_command/input.pcap --output TEST/BaiTap1/smtp_command/events.jsonl
 ```
 
 ## Kết quả mong đợi

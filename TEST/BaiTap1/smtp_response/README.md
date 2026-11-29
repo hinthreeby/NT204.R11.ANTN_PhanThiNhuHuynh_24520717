@@ -11,7 +11,7 @@ Kiểm tra parser trích xuất SMTP response status code và message.
 ## Cách chạy
 
 ```powershell
-python main.py --pcap TEST\smtp_response\input.pcap --output TEST\smtp_response\events.jsonl
+python main.py --pcap TEST/BaiTap1/smtp_response/input.pcap --output TEST/BaiTap1/smtp_response/events.jsonl
 ```
 
 ## Kết quả mong đợi

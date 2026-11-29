@@ -11,7 +11,7 @@ Kiểm tra detector/parser nhận diện và phân tích HTTP GET request.
 ## Cách chạy
 
 ```powershell
-python main.py --pcap TEST\http_get\input.pcap --output TEST\http_get\events.jsonl
+python main.py --pcap TEST/BaiTap1/http_get/input.pcap --output TEST/BaiTap1/http_get/events.jsonl
 ```
 
 ## Kết quả mong đợi

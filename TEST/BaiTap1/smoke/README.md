@@ -42,13 +42,13 @@ this-is-not-json
 Event hợp lệ:
 
 ```bash
-python main.py --input TEST/smoke/input.jsonl --output TEST/smoke/events.jsonl
+python main.py --input TEST/BaiTap1/smoke/input.jsonl --output TEST/BaiTap1/smoke/events.jsonl
 ```
 
 Có thể kiểm tra input lỗi riêng bằng:
 
 ```bash
-python main.py --input TEST/smoke/invalid.jsonl --output TEST/smoke/invalid-events.jsonl
+python main.py --input TEST/BaiTap1/smoke/invalid.jsonl --output TEST/BaiTap1/smoke/invalid_events.jsonl
 ```
 
 ## Kết quả mong đợi

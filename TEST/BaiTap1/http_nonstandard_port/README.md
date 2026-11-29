@@ -11,7 +11,7 @@ Kiểm tra detector nhận diện HTTP dựa trên payload khi traffic không đ
 ## Cách chạy
 
 ```powershell
-python main.py --pcap TEST\http_nonstandard_port\input.pcap --output TEST\http_nonstandard_port\events.jsonl
+python main.py --pcap TEST/BaiTap1/http_nonstandard_port/input.pcap --output TEST/BaiTap1/http_nonstandard_port/events.jsonl
 ```
 
 ## Kết quả mong đợi

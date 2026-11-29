@@ -11,7 +11,7 @@ Kiểm tra chương trình xử lý PCAP bị cắt/truncated mà không làm to
 ## Cách chạy
 
 ```powershell
-python main.py --pcap TEST\truncated_pcap\input.pcap --output TEST\truncated_pcap\events.jsonl
+python main.py --pcap TEST/BaiTap1/truncated_pcap/input.pcap --output TEST/BaiTap1/truncated_pcap/events.jsonl
 ```
 
 ## Kết quả mong đợi

@@ -11,7 +11,7 @@ Thư mục hiện chỉ lưu `events.jsonl` làm minh chứng output.
 ## Cách chạy
 
 ```powershell
-Get-Content TEST\jsonl_logging\events.jsonl | ForEach-Object { $_ | ConvertFrom-Json | Out-Null }
+Get-Content TEST/BaiTap1/jsonl_logging/events.jsonl | ForEach-Object { $_ | ConvertFrom-Json | Out-Null }
 ```
 
 ## Kết quả mong đợi
