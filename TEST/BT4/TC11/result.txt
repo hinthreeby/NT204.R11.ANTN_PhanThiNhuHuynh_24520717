@@ -1,5 +1,5 @@
 TC11 - Severity Statistics
-Run time: 2026-11-27T00:35:48.448954+07:00
+Run time: 2026-11-29T16:19:21.059919+07:00
 Python: 3.10.5; SQLite: real temporary databases
 01. PASS Total alerts versus total Detection Events (5 assertions)
 02. PASS Severity CRITICAL (4 assertions)
@@ -21,6 +21,6 @@ Python: 3.10.5; SQLite: real temporary databases
 Scenarios: 17; passed: 17; failed: 0
 Assertions: 86 (attempted)
 Error details: none
-Elapsed seconds: 2.823
+Elapsed seconds: 2.763
 TC11 PASS
 Exit code: 0
