@@ -286,6 +286,45 @@ def stress(checks):
                  "Every stress window/key must contain exactly two events")
 
 
+def capacity_expiration(checks, distinct_keys=False):
+    """Cross the old limits before checking boundary, expiry and late input."""
+    instance = AlertManager(aggregation_config=AggregationConfig(enabled=True, window_seconds=60))
+    size = 1025 if distinct_keys else 1001
+    for index in range(size):
+        result = instance.process(event(1000, sid=48008 + index if distinct_keys else 48008))
+        checks.equal(result.status, "created" if distinct_keys or index == 0 else "aggregated",
+                     "Capacity must not split or reject input")
+        checks.equal(result.finalized, (), "Capacity must not prematurely close windows")
+        if index == 0:
+            identifier = result.alert.alert_id
+    boundary = instance.process(event(1060))
+    checks.equal(boundary.status, "aggregated", "Exact inclusive boundary after capacity")
+    checks.equal(boundary.alert.alert_id, identifier, "Stable group ID beyond old limits")
+    old_count = 2 if distinct_keys else size + 1
+    checks.equal((boundary.alert.count, boundary.alert.first_seen, boundary.alert.last_seen),
+                 (old_count, 1000.0, 1060.0), "Original window summary")
+    outside = instance.process(event(1061))
+    checks.equal(outside.status, "created", "Outside window must create a new group")
+    checks.check(outside.alert.alert_id != identifier, "New window needs a new ID")
+    checks.equal((outside.alert.count, outside.alert.first_seen, outside.alert.last_seen),
+                 (1, 1061.0, 1061.0), "New window starts independently")
+    checks.equal(len(outside.finalized), size if distinct_keys else 1, "Every old group finalized")
+    checks.equal(sum(g.summary.count for g in outside.finalized), size + 1, "No old events lost")
+    checks.equal(sum(len(g.members) for g in outside.finalized), size + 1, "No member evidence lost")
+    closed = next(g for g in outside.finalized if g.summary.alert_id == identifier)
+    checks.equal(closed, boundary.group, "Original group preserved exactly at expiration")
+    late = instance.process(event(1050))
+    checks.equal(late.status, "finalized", "Late event must not reopen the expired window")
+    checks.equal(late.finalized, (late.group,), "Late singleton emitted once")
+    updated = instance.process(event(1062))
+    checks.equal(updated.status, "aggregated", "Current window remains open after late input")
+    checks.equal(updated.alert.alert_id, outside.alert.alert_id, "Current window identity retained")
+    checks.equal((updated.alert.count, updated.alert.first_seen, updated.alert.last_seen),
+                 (2, 1061.0, 1062.0), "Current window count and times")
+    checks.equal(instance.flush(), (updated.group,), "Flush returns only the current group")
+    checks.equal(instance.flush(), (), "Repeated flush cannot duplicate old groups")
+
+
 def main():
     started = perf_counter()
     with Path(__file__).with_name("result.txt").open("w", encoding="utf-8", newline="\n") as evidence:
@@ -352,6 +391,10 @@ def main():
                 step(1000, "created", "A"), step(1059, "aggregated", "A"),
                 step(1061, "created", "B", ("A",))], ("B",), 2)),
             ("Stress: 3000 events and 1500 finalized groups", lambda: stress(checks)),
+            ("Expire a group with more than 1000 events without splitting or loss",
+             lambda: capacity_expiration(checks)),
+            ("Expire more than 1024 active keys without losing old groups",
+             lambda: capacity_expiration(checks, distinct_keys=True)),
         ]
         for number, (name, scenario) in enumerate(scenarios, 1):
             checks.run(number, name, scenario)

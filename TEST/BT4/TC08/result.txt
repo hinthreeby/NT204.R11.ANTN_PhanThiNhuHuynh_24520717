@@ -1,7 +1,7 @@
 Command: python -B TEST/BT4/TC08/validate.py
 Working directory: D:\Nam3\IDPS\BaiTap
 Python: 3.10.5
-Run time: 2026-11-26T23:56:21+07:00
+Run time: 2026-11-29T16:18:40+07:00
 PASS S01 Outside window creates a new group (203 assertions)
 PASS S02 Smallest representable timestamp after boundary (203 assertions)
 PASS S03 Exact boundary remains inside window (197 assertions)
@@ -22,9 +22,11 @@ PASS S17 Mixed reordered events preserve exact counts (1029 assertions)
 PASS S18 Filtering suppression rejection do not advance window (315 assertions)
 PASS S19 Fixed window does not slide from last_seen (294 assertions)
 PASS S20 Stress: 3000 events and 1500 finalized groups (285011 assertions)
-Total scenarios: 20; passed: 20; failed: 0
-Total assertions: 294356; passed: 294356; failed: 0
+PASS S21 Expire a group with more than 1000 events without splitting or loss (2019 assertions)
+PASS S22 Expire more than 1024 active keys without losing old groups (2067 assertions)
+Total scenarios: 22; passed: 22; failed: 0
+Total assertions: 298442; passed: 298442; failed: 0
 Error details: none
-Elapsed seconds: 1.896
+Elapsed seconds: 26.873
 TC08 PASS
 Exit code: 0
