@@ -12,23 +12,24 @@ Preprocessor
     ↓
 Flow/Connection Tracker
     ↓
-Core Engine (Rule Loader/Parser/Indexer → Matching → Evaluation)
+Core Engine (Rule Matching → Evaluation)
     ↓
-Detection Event Generator → JSONL Output
-    ↓ Python API
-Alert Manager
-    Validation → Severity Mapping → Filtering/Suppression
-    ↓
-Alert Aggregation (optional)
-    ↓
-Alert Persistence Adapter
-    ↓
-SQLite Alert Repository
-    ↓
-Report Generator
-    Severity / SID / Classtype / IP / Protocol / Time Statistics
-    ↓
-Report Formatter → Text / Console / JSON
+Detection Event Generator
+    ├── JSONL Output
+    └── Python API / detection_sink
+            ↓
+        Alert Manager
+        Validation → Severity → Filtering/Suppression
+            ↓
+        Alert Aggregation (optional)
+            ↓
+        Alert Persistence Adapter
+            ↓
+        SQLite Alert Repository
+            ↓
+        Report Generator
+            ↓
+        Report Formatter → Text / Console / JSON
 ```
 
 ## Cấu trúc module
@@ -140,4 +141,4 @@ Lệnh chạy, input, expected result và minh chứng của từng testcase n�
 
 - **Công cụ:** Codex.
 - **Mục đích:** Phân tích yêu cầu, tham khảo thiết kế, giải thích kỹ thuật, hỗ trợ triển khai/kiểm tra mã nguồn, xây dựng testcase, debugging
-- **Phạm vi:** một số module xử lý packet/event (`capture/`, `parsers/`, `decoder/`, `preprocessor/`, `flow/`), Core Engine (`core_engine/`), tích hợp pipeline, testcase trong `TEST/` với sự hỗ trợ của AI.
+- **Phạm vi:** Một số module xử lý packet/event (`capture/`, `parsers/`, `decoder/`, `preprocessor/`, `flow/`), Core Engine (`core_engine/`), Alert Management (`alert/`), Report Generation (`report/`), tích hợp pipeline (`pipeline.py`, `main.py`) và các testcase trong `TEST/`.
