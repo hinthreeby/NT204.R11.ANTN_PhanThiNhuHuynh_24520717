@@ -1,5 +1,5 @@
 TC14 - Human-readable and JSON Report Output
-Run time: 2026-11-27T13:35:11.595795+07:00
+Run time: 2026-11-29T16:19:29.099948+07:00
 Python: 3.10.5; SQLite: 3.37.2; real temporary databases
 01. PASS Human-readable title, sections and policies (16 assertions)
 02. PASS Parseable JSON with complete statistics and exact expected values (15 assertions)
@@ -26,6 +26,6 @@ Python: 3.10.5; SQLite: 3.37.2; real temporary databases
 Scenarios: 22; passed: 22; failed: 0
 Assertions: 186 (attempted)
 Error details: none
-Elapsed seconds: 2.149
+Elapsed seconds: 2.343
 TC14 PASS
 Exit code: 0
